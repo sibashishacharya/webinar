@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Eye Opener Webinar | Sibashish Acharya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-charcoal: #121316;
+      --bg-slate: #1C2530;
+      --bg-slate-light: #24303E;
+      --accent-gold: #F5B82E;
+      --accent-gold-hover: #FFCA4B;
+      --accent-green: #0E9F58;
+      --accent-green-hover: #12B866;
+      --text-white: #FFFFFF;
+      --text-muted: #CBD5E1;
+      --border-gold: rgba(245, 184, 46, 0.35);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-charcoal);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px; /* Space for mobile sticky bar */
+    }
+
+    h1, h2, h3, .badge, .btn, .price-tag, .num-tag {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Urgency Bar */
+    .top-bar {
+      background-color: var(--accent-gold);
+      color: var(--bg-charcoal);
+      text-align: center;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 60px 0 54px;
+      text-align: center;
+      background: radial-gradient(circle at top center, #232F3E 0%, var(--bg-slate) 45%, var(--bg-charcoal) 100%);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .sub-badge {
+      display: inline-block;
+      background-color: rgba(245, 184, 46, 0.14);
+      color: var(--accent-gold);
+      border: 1.5px solid var(--accent-gold);
+      padding: 7px 18px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4.6vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.18;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-gold);
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(1.15rem, 2.8vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    /* Session Details Grid */
+    .session-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 34px auto;
+      max-width: 820px;
+    }
+
+    .session-item {
+      background-color: rgba(18, 19, 22, 0.75);
+      border: 1px solid var(--border-gold);
+      padding: 18px 14px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .session-item strong {
+      color: var(--accent-gold);
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 5px;
+    }
+
+    /* CTA Buttons */
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 17px 30px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-pay {
+      background-color: var(--accent-gold);
+      color: var(--bg-charcoal);
+      box-shadow: 0 6px 20px rgba(245, 184, 46, 0.28);
+    }
+
+    .btn-pay:hover {
+      background-color: var(--accent-gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--accent-green);
+      color: var(--text-white);
+      box-shadow: 0 6px 20px rgba(14, 159, 88, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--accent-green-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      color: var(--accent-green);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    /* Agenda Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-gold);
+      padding: 22px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-gold);
+    }
+
+    .num-tag {
+      display: inline-block;
+      background-color: rgba(245, 184, 46, 0.15);
+      color: var(--accent-gold);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-white);
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    /* Career Paths List */
+    .path-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .path-item {
+      background-color: var(--bg-slate);
+      border: 1px solid var(--border-subtle);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .path-item:hover {
+      background-color: var(--bg-slate-light);
+    }
+
+    .path-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      background-color: rgba(14, 159, 88, 0.2);
+      border: 1px solid var(--accent-green);
+      color: #34D399;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+
+    /* Quote Banner */
+    .quote-box {
+      max-width: 760px;
+      margin: 34px auto 0;
+      text-align: center;
+      padding: 20px 24px;
+      background-color: rgba(245, 184, 46, 0.08);
+      border: 1px solid var(--border-gold);
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    /* Mentor Section */
+    .mentor-box {
+      background-color: var(--bg-slate);
+      border: 1.5px solid var(--border-gold);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: 36px;
+    }
+
+    .mentor-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 3px solid var(--accent-gold);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .mentor-info h2 {
+      color: var(--accent-gold);
+      font-size: 1.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .mentor-list {
+      list-style: none;
+      margin-bottom: 26px;
+    }
+
+    .mentor-list li {
+      padding: 11px 0;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-white);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .mentor-list li::before {
+      content: "▪";
+      color: var(--accent-gold);
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .mentor-name-badge {
+      display: inline-block;
+      background-color: var(--accent-gold);
+      color: var(--bg-charcoal);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      padding: 12px 26px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Fee & Final Registration Box */
+    .fee-box {
+      background: linear-gradient(180deg, var(--bg-slate) 0%, #161D26 100%);
+      border: 2px solid var(--accent-gold);
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .fee-program {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .price-tag {
+      font-size: clamp(2.8rem, 6.5vw, 4rem);
+      font-weight: 900;
+      color: var(--accent-gold);
+      line-height: 1.1;
+      margin: 12px 0 16px;
+    }
+
+    .seat-badge {
+      display: inline-block;
+      background-color: rgba(14, 159, 88, 0.18);
+      color: #34D399;
+      border: 1px solid var(--accent-green);
+      padding: 7px 18px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 26px;
+    }
+
+    .fee-note {
+      margin-top: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Mobile Sticky Bottom Action Bar */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-slate);
+      border-top: 1px solid var(--border-gold);
+      padding: 10px 14px;
+      display: none;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .sticky-footer a {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .session-grid {
+        grid-template-columns: 1fr;
+      }
+      .mentor-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 26px 20px;
+      }
+      .mentor-photo img {
+        max-width: 260px;
+        margin: 0 auto;
+      }
+      .mentor-list li {
+        text-align: left;
+      }
+      .cta-group .btn {
+        width: 100%;
+      }
+      .sticky-footer {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Urgency Banner -->
+  <div class="top-bar">
+    ⚡ Limited Batch: Only 15 Participants Allowed
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="sub-badge">THE EYE OPENER WEBINAR</div>
+      <h1>
+        HOW TO GET JOBS, BUILD A CAREER &amp; WORK INDEPENDENTLY
+        <span>By Using NISM-VIII &amp; NISM-XV</span>
+      </h1>
+
+      <div class="session-grid">
+        <div class="session-item">
+          <strong>📅 Date</strong>
+          20th December (Sunday)
+        </div>
+        <div class="session-item">
+          <strong>💻 Mode</strong>
+          Live on Google Meet (GMeet)
+        </div>
+        <div class="session-item">
+          <strong>⏱️ Duration</strong>
+          1 to 1.5 Hours
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <a href="https://rzp.io/rzp/aRzgF8nT" target="_blank" rel="noopener noreferrer" class="btn btn-pay">
+          Pay ₹99/- &amp; Book Seat Now
+        </a>
+        <a href="https://wa.me/916289054959?text=Hi%2C%20I%20want%20more%20details%20about%20The%20Eye%20Opener%20Webinar%20(NISM-VIII%20%26%20NISM-XV)." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 2: What You Will Learn -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Webinar Agenda</span>
+        <h2 class="section-title">Inside The Eye Opener Session</h2>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="num-tag">TOPIC 01</div>
+          <h3>Current Opportunities</h3>
+        </div>
+        <div class="card">
+          <div class="num-tag">TOPIC 02</div>
+          <h3>Industry &amp; Hiring Trends</h3>
+        </div>
+        <div class="card">
+          <div class="num-tag">TOPIC 03</div>
+          <h3>How to Build a Winning CV</h3>
+        </div>
+        <div class="card">
+          <div class="num-tag">TOPIC 04</div>
+          <h3>Proven Job Search Techniques</h3>
+        </div>
+        <div class="card">
+          <div class="num-tag">TOPIC 05</div>
+          <h3>How to Face &amp; Crack Interviews</h3>
+        </div>
+        <div class="card">
+          <div class="num-tag">TOPIC 06</div>
+          <h3>Research &amp; Independent Work Opportunities</h3>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        “Clarity before action changes your entire career trajectory.”
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Career & Independent Paths -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Career Roadmap</span>
+        <h2 class="section-title">Paths You Can Unlock With NISM-VIII &amp; XV</h2>
+      </div>
+
+      <div class="path-list">
+        <div class="path-item"><span class="path-check">✔</span> GET JOBS IN TOP BROKING &amp; RESEARCH FIRMS</div>
+        <div class="path-item"><span class="path-check">✔</span> DERIVATIVES DEALER &amp; ANALYST ROLES</div>
+        <div class="path-item"><span class="path-check">✔</span> EQUITY RESEARCH &amp; ADVISORY ROLES</div>
+        <div class="path-item"><span class="path-check">✔</span> WORK INDEPENDENTLY AS A CERTIFIED PROFESSIONAL</div>
+        <div class="path-item"><span class="path-check">✔</span> BUILD A LONG-TERM CAREER IN CAPITAL MARKETS</div>
+      </div>
+
+      <div class="quote-box">
+        “Turn your certifications into real income and career growth.”
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Know Your Mentor -->
+  <section>
+    <div class="container">
+      <div class="mentor-box">
+        <div class="mentor-photo">
+          <img src="sibpic.jpeg" alt="Sibashish Acharya" />
+        </div>
+        <div class="mentor-info">
+          <h2>Know Your Mentor</h2>
+          <ul class="mentor-list">
+            <li>N.I.T Rourkela Alumnus</li>
+            <li>Studied Business and Finance in Italy &amp; Spain (6 years)</li>
+            <li>QUANT AI Researcher</li>
+          </ul>
+          <div class="mentor-name-badge">SIBASHISH ACHARYA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Webinar Fee & Final Registration -->
+  <section>
+    <div class="container">
+      <div class="fee-box">
+        <h2 class="section-title" style="margin-bottom: 8px;">Webinar Fee</h2>
+        <div class="fee-program">THE EYE OPENER WEBINAR (NISM-VIII &amp; NISM-XV)</div>
+        <div class="price-tag">₹99/- ONLY</div>
+        <div class="seat-badge">ONLY 15 PARTICIPANTS ALLOWED</div>
+
+        <div class="cta-group" style="margin-top: 10px;">
+          <a href="https://rzp.io/rzp/aRzgF8nT" target="_blank" rel="noopener noreferrer" class="btn btn-pay">
+            Pay Now (₹99/-)
+          </a>
+          <a href="https://wa.me/916289054959?text=Hi%2C%20I%20want%20more%20details%20about%20The%20Eye%20Opener%20Webinar%20(NISM-VIII%20%26%20NISM-XV)." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            Chat on WhatsApp for More Details
+          </a>
+        </div>
+
+        <p class="fee-note">
+          Google Meet link will be shared via your registered email/WhatsApp after registration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Sibashish Acharya. All Rights Reserved.
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="sticky-footer">
+    <a href="https://rzp.io/rzp/aRzgF8nT" target="_blank" rel="noopener noreferrer" class="btn btn-pay">
+      Pay ₹99/-
+    </a>
+    <a href="https://wa.me/916289054959?text=Hi%2C%20I%20want%20more%20details%20about%20The%20Eye%20Opener%20Webinar." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+      WhatsApp
+    </a>
+  </div>
+
+</body>
+</html>
